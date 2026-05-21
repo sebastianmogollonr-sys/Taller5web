@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="sebastian mogollon rueda">
+    <title>Ejemplo Tablas # 2</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            background: #f5f5f5;
+        }
+
+        #nav-home {
+            padding: 14px 20px 0;
+            font-size: 13px;
+        }
+
+        #nav-home a {
+            color: #1a4e8a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #nav-home a:hover {
+            text-decoration: underline;
+        }
+
+        #ejercicio2-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        #app2 {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 5px 7px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .title-row-2 th {
+            background: #fff;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 10px;
+            border-bottom: 1px solid #999;
+        }
+
+        .header-row-2 th {
+            background: #e8e8e8;
+            font-weight: bold;
+            font-size: 12px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        td.product-name {
+            font-weight: bold;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        td.image-cell {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .img-placeholder {
+            width: 80px;
+            height: 60px;
+            background: #d0d0d0;
+            display: inline-block;
+            border: 1px solid #aaa;
+        }
+
+        td.description-cell {
+            font-size: 11.5px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        td.description-cell p {
+            margin-bottom: 5px;
+        }
+
+        td.description-cell ul {
+            padding-left: 18px;
+            margin-top: 4px;
+        }
+
+        td.description-cell ul li {
+            margin-bottom: 2px;
+        }
+
+        td.characteristics-cell {
+            font-size: 11.5px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        td.characteristics-cell ol {
+            padding-left: 18px;
+        }
+
+        td.characteristics-cell ol li {
+            margin-bottom: 2px;
+        }
+
+        td.specs-cell {
+            font-size: 11.5px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .spec-label {
+            font-weight: bold;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .spec-label:first-child {
+            margin-top: 0;
+        }
+
+        .spec-value {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav-home">
+        <a href="../index.html">&#8592; Volver a la página principal</a>
+    </div>
+    <div id="ejercicio2-wrap"></div>
+    <script>
+        var products = [
+            {
+                name: "Smartphone X", description: "El Smartphone X es un dispositivo de alta gama que ofrece lo último en tecnología móvil.",
+                bullets: ["Procesador de última generación", "Pantalla OLED de 6.5 pulgadas", "Batería de larga duración"],
+                characteristics: ["Cámara de 108 MP", "Reconocimiento facial", "Resistencia al agua y al polvo"],
+                specs: [{ label: "RAM", value: "8 GB" }, { label: "Almacenamiento", value: "256 GB" }, { label: "SO", value: "Android 11" }]
+            },
+            {
+                name: "Laptop Pro", description: "La Laptop Pro es perfecta para profesionales que necesitan un equipo potente y portátil.",
+                bullets: ["Procesador Intel Core i7", "16 GB de RAM", "SSD de 512 GB"],
+                characteristics: ["Pantalla 4K UHD", "Teclado retroiluminado", "Batería de 10 horas"],
+                specs: [{ label: "SSD", value: "512 GB" }, { label: "Peso", value: "1.5 kg" }, { label: "Duración de la batería", value: "10 horas" }]
+            },
+            {
+                name: "Tablet Z", description: "La Tablet Z es ideal para entretenimiento y productividad en movimiento.",
+                bullets: ["Pantalla de 10 pulgadas", "4 GB de RAM", "Almacenamiento de 64 GB"],
+                characteristics: ["Compatible con stylus", "Batería de 12 horas", "Conectividad LTE"],
+                specs: [{ label: "RAM", value: "4 GB" }, { label: "Peso", value: "500 g" }, { label: "Conectividad", value: "LTE, Wi-Fi" }]
+            }
+        ];
+        var wrap = document.getElementById("ejercicio2-wrap");
+        var table = document.createElement("table");
+        var thead = document.createElement("thead");
+        var titleTr = document.createElement("tr"); titleTr.className = "title-row-2";
+        var titleTh = document.createElement("th"); titleTh.colSpan = 5; titleTh.textContent = "Productos y Especificaciones"; titleTr.appendChild(titleTh); thead.appendChild(titleTr);
+        var headerTr = document.createElement("tr"); headerTr.className = "header-row-2";
+        ["Producto", "Imagen", "Descripción", "Características", "Especificaciones"].forEach(function (h) { var th = document.createElement("th"); th.textContent = h; headerTr.appendChild(th); });
+        thead.appendChild(headerTr); table.appendChild(thead);
+        var tbody = document.createElement("tbody");
+        products.forEach(function (p) {
+            var tr = document.createElement("tr");
+            var ntd = document.createElement("td"); ntd.className = "product-name"; ntd.textContent = p.name; tr.appendChild(ntd);
+            var itd = document.createElement("td"); itd.className = "image-cell"; var ph = document.createElement("span"); ph.className = "img-placeholder"; itd.appendChild(ph); tr.appendChild(itd);
+            var dtd = document.createElement("td"); dtd.className = "description-cell"; var dp = document.createElement("p"); dp.textContent = p.description; dtd.appendChild(dp);
+            var ul = document.createElement("ul"); p.bullets.forEach(function (b) { var li = document.createElement("li"); li.textContent = b; ul.appendChild(li); }); dtd.appendChild(ul); tr.appendChild(dtd);
+            var ctd = document.createElement("td"); ctd.className = "characteristics-cell"; var ol = document.createElement("ol"); p.characteristics.forEach(function (c) { var li = document.createElement("li"); li.textContent = c; ol.appendChild(li); }); ctd.appendChild(ol); tr.appendChild(ctd);
+            var std = document.createElement("td"); std.className = "specs-cell"; p.specs.forEach(function (s) { var lb = document.createElement("span"); lb.className = "spec-label"; lb.textContent = s.label; var vl = document.createElement("span"); vl.className = "spec-value"; vl.textContent = s.value; std.appendChild(lb); std.appendChild(vl); }); tr.appendChild(std);
+            tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        var appDiv = document.createElement("div"); appDiv.id = "app2"; appDiv.appendChild(table); wrap.appendChild(appDiv);
+    </script>
+</body>
+
+</html>

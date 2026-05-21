@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="sebastian mogollon rueda">
+    <title>Ejemplo tablas # 1</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            background: #f5f5f5;
+        }
+
+        #nav-home {
+            padding: 14px 20px 0;
+            font-size: 13px;
+        }
+
+        #nav-home a {
+            color: #1a4e8a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #nav-home a:hover {
+            text-decoration: underline;
+        }
+
+        #ejercicio1-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 960px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 5px 7px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .title-row th {
+            background-color: #c6d9f1;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 8px;
+        }
+
+        .header-row th {
+            background-color: #dce6f1;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .day-cell {
+            background-color: #dce6f1;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        td.event {
+            background-color: #fff;
+            font-size: 12px;
+        }
+
+        td.empty {
+            background-color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav-home">
+        <a href="../index.html">&#8592; Volver a la página principal</a>
+    </div>
+    <div id="ejercicio1-wrap"></div>
+    <script>
+        var hours = ["8:00 - 9:00", "9:00 - 10:00", "10:00 - 11:00", "11:00 - 12:00", "12:00 - 13:00", "13:00 - 14:00", "14:00 - 15:00"];
+        var schedule = [
+            {
+                day: "Lunes", rows: [
+                    [{ text: "Sesión de Apertura", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "Descanso", colspan: 1, rowspan: 1 }, { text: "Charla Técnica A", colspan: 2, rowspan: 1 }, null, { text: "Almuerzo", colspan: 1, rowspan: 2 }, { text: "Taller Práctico", colspan: 1, rowspan: 1 }],
+                    [{ text: "Panel de Discusión", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "Networking", colspan: 1, rowspan: 1 }, { text: "Charla Técnica B", colspan: 2, rowspan: 1 }, null, null, { text: "", colspan: 1, rowspan: 1 }]
+                ]
+            },
+            {
+                day: "Martes", rows: [
+                    [{ text: "Registro", colspan: 1, rowspan: 1 }, { text: "Keynote", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "Descanso", colspan: 1, rowspan: 1 }, { text: "Charla Técnica C", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "Mesa Redonda", colspan: 1, rowspan: 1 }],
+                    [{ text: "Taller Avanzado", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "Networking", colspan: 1, rowspan: 2 }, { text: "Charla Técnica D", colspan: 2, rowspan: 1 }, null, { text: "Exhibición", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }],
+                    [{ text: "Charla Técnica E", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, null, { text: "", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }]
+                ]
+            },
+            {
+                day: "Miércoles", rows: [
+                    [{ text: "", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "Descanso", colspan: 1, rowspan: 1 }, { text: "Charla Técnica F", colspan: 2, rowspan: 1 }, null, { text: "Almuerzo", colspan: 1, rowspan: 2 }, { text: "Conferencia de Cierre", colspan: 1, rowspan: 1 }],
+                    [{ text: "Desayuno de Negocios", colspan: 1, rowspan: 2 }, { text: "", colspan: 1, rowspan: 1 }, { text: "Panel de Discusión", colspan: 1, rowspan: 1 }, { text: "Taller Final", colspan: 2, rowspan: 1 }, null, null, { text: "Networking", colspan: 1, rowspan: 1 }],
+                    [null, { text: "", colspan: 1, rowspan: 1 }, { text: "Entrega de Premios", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }, { text: "", colspan: 1, rowspan: 1 }]
+                ]
+            }
+        ];
+        var wrap = document.getElementById("ejercicio1-wrap");
+        var table = document.createElement("table");
+        var thead = document.createElement("thead");
+        var titleTr = document.createElement("tr"); titleTr.className = "title-row";
+        var titleTh = document.createElement("th"); titleTh.colSpan = hours.length + 1; titleTh.textContent = "Horario del Evento (3 Días)"; titleTr.appendChild(titleTh); thead.appendChild(titleTr);
+        var headerTr = document.createElement("tr"); headerTr.className = "header-row";
+        var diaH = document.createElement("th"); diaH.textContent = "Día"; headerTr.appendChild(diaH);
+        hours.forEach(function (h) { var th = document.createElement("th"); th.textContent = h; headerTr.appendChild(th); });
+        thead.appendChild(headerTr); table.appendChild(thead);
+        var tbody = document.createElement("tbody");
+        schedule.forEach(function (dayObj) {
+            dayObj.rows.forEach(function (row, ri) {
+                var tr = document.createElement("tr");
+                if (ri === 0) { var dtd = document.createElement("td"); dtd.className = "day-cell"; dtd.rowSpan = dayObj.rows.length; dtd.textContent = dayObj.day; tr.appendChild(dtd); }
+                row.forEach(function (cell) {
+                    if (cell === null) return;
+                    var td = document.createElement("td"); td.className = cell.text ? "event" : "empty";
+                    if (cell.colspan > 1) td.colSpan = cell.colspan; if (cell.rowspan > 1) td.rowSpan = cell.rowspan; td.textContent = cell.text; tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+        });
+        table.appendChild(tbody);
+        var appDiv = document.createElement("div"); appDiv.id = "app"; appDiv.appendChild(table); wrap.appendChild(appDiv);
+    </script>
+</body>
+
+</html>

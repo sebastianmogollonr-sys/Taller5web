@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="sebastian mogollon rueda">
+    <title>Inicio - Proyecto HTML</title>
+    <link rel="stylesheet" href="CSS/estilos.css" />
+    <style>
+        /* Estilos exclusivos del index (página de inicio), no forman parte de los ejercicios */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            min-height: 100vh;
+            background: #f4f6f9;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 26px;
+            color: #1a3a5c;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        #cards {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 900px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #d0d7e2;
+            border-radius: 8px;
+            width: 260px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.13);
+            transform: translateY(-3px);
+        }
+
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 15px;
+            color: #1a3a5c;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #1a4e8a;
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            background: #163f70;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 11px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="index-root"></div>
+
+    <script>
+        const pages = [
+            {
+                icon: "📅",
+                title: "Ejercicio 1 – Horario del Evento",
+                description: "Tabla que muestra el horario de un evento de 3 días con celdas fusionadas (colspan/rowspan).",
+                file: "HTML/ejercicio1.html"
+            },
+            {
+                icon: "💻",
+                title: "Ejercicio 2 – Productos y Especificaciones",
+                description: "Tabla de productos tecnológicos con imagen, descripción con bullets, características y especificaciones.",
+                file: "HTML/ejercicio2.html"
+            },
+            {
+                icon: "🖼️",
+                title: "Ejercicio 3 – Layout con Galería",
+                description: "Diseño tipo wireframe con barra de navegación, columna de grupo, galería central y columna lateral.",
+                file: "HTML/ejercicio3.html"
+            }
+        ];
+
+        const root = document.getElementById("index-root");
+
+        const header = document.createElement("header");
+        const h1 = document.createElement("h1");
+        h1.textContent = "Proyecto – Páginas HTML con JavaScript";
+        const sub = document.createElement("p");
+        sub.textContent = "Selecciona una página para visualizarla. Todo el diseño y contenido es generado con JavaScript del lado del cliente.";
+        header.appendChild(h1);
+        header.appendChild(sub);
+        root.appendChild(header);
+
+        const cards = document.createElement("div");
+        cards.id = "cards";
+
+        pages.forEach(p => {
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const icon = document.createElement("div");
+            icon.className = "card-icon";
+            icon.textContent = p.icon;
+
+            const title = document.createElement("h2");
+            title.textContent = p.title;
+
+            const desc = document.createElement("p");
+            desc.textContent = p.description;
+
+            const link = document.createElement("a");
+            link.href = p.file;
+            link.textContent = "Ver página";
+
+            card.appendChild(icon);
+            card.appendChild(title);
+            card.appendChild(desc);
+            card.appendChild(link);
+            cards.appendChild(card);
+        });
+
+        root.appendChild(cards);
+
+        const footer = document.createElement("footer");
+        footer.textContent = "Proyecto HTML – Renderizado del lado del cliente con JavaScript";
+        root.appendChild(footer);
+    </script>
+</body>
+
+</html>

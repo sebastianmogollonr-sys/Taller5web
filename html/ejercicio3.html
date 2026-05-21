@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="sebastian mogollon rueda">
+    <title>Ejemplo Tablas # 3</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            background: #fff;
+        }
+
+        #nav-home {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+
+        #nav-home a {
+            color: #1a4e8a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #nav-home a:hover {
+            text-decoration: underline;
+        }
+
+        #navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px;
+            border-bottom: 1px solid #ccc;
+            background: #fff;
+        }
+
+        #nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+        }
+
+        #nav-links li {
+            padding: 0 10px;
+            border-right: 1px solid #555;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        #nav-links li:first-child {
+            padding-left: 0;
+        }
+
+        #nav-links li:last-child {
+            border-right: none;
+        }
+
+        #nav-links li a {
+            text-decoration: none;
+            color: #000;
+        }
+
+        #nav-links li a:hover {
+            text-decoration: underline;
+        }
+
+        #search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #aaa;
+            border-radius: 12px;
+            padding: 3px 10px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        #main-layout {
+            display: flex;
+            padding: 10px 14px;
+            gap: 10px;
+        }
+
+        #left-col {
+            width: 260px;
+            flex-shrink: 0;
+            border: 1px solid #999;
+            padding: 8px;
+        }
+
+        .group-label {
+            font-size: 12px;
+            margin-bottom: 6px;
+            color: #333;
+        }
+
+        .big-image-placeholder {
+            width: 100%;
+            height: 160px;
+            background: #d8d8d8;
+            border: 1px solid #aaa;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .big-image-placeholder::before,
+        .big-image-placeholder::after {
+            content: "";
+            position: absolute;
+            background: #aaa;
+            width: 2px;
+            height: 141%;
+            top: -20%;
+            left: 50%;
+            transform-origin: center;
+        }
+
+        .big-image-placeholder::before {
+            transform: translateX(-50%) rotate(30deg);
+        }
+
+        .big-image-placeholder::after {
+            transform: translateX(-50%) rotate(-30deg);
+        }
+
+        .left-text {
+            font-size: 11.5px;
+            line-height: 1.55;
+            color: #222;
+        }
+
+        .left-text p {
+            margin-bottom: 8px;
+        }
+
+        #center-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .center-top-row,
+        .center-bottom-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .small-placeholder,
+        .bottom-small-placeholder {
+            background: #d8d8d8;
+            border: 1px solid #aaa;
+            flex: 1;
+            height: 55px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .small-placeholder::before,
+        .small-placeholder::after,
+        .bottom-small-placeholder::before,
+        .bottom-small-placeholder::after {
+            content: "";
+            position: absolute;
+            background: #aaa;
+            width: 2px;
+            height: 141%;
+            top: -20%;
+            left: 50%;
+            transform-origin: center;
+        }
+
+        .small-placeholder::before,
+        .bottom-small-placeholder::before {
+            transform: translateX(-50%) rotate(35deg);
+        }
+
+        .small-placeholder::after,
+        .bottom-small-placeholder::after {
+            transform: translateX(-50%) rotate(-35deg);
+        }
+
+        .center-main-placeholder {
+            background: #d8d8d8;
+            border: 1px solid #aaa;
+            height: 175px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .center-main-placeholder::before,
+        .center-main-placeholder::after {
+            content: "";
+            position: absolute;
+            background: #aaa;
+            width: 2px;
+            height: 141%;
+            top: -20%;
+            left: 50%;
+            transform-origin: center;
+        }
+
+        .center-main-placeholder::before {
+            transform: translateX(-50%) rotate(25deg);
+        }
+
+        .center-main-placeholder::after {
+            transform: translateX(-50%) rotate(-25deg);
+        }
+
+        .center-caption {
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: #222;
+        }
+
+        #right-col {
+            width: 100px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .right-placeholder {
+            width: 100%;
+            height: 72px;
+            background: #d8d8d8;
+            border: 1px solid #aaa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .right-placeholder::before,
+        .right-placeholder::after {
+            content: "";
+            position: absolute;
+            background: #aaa;
+            width: 2px;
+            height: 141%;
+            top: -20%;
+            left: 50%;
+            transform-origin: center;
+        }
+
+        .right-placeholder::before {
+            transform: translateX(-50%) rotate(35deg);
+        }
+
+        .right-placeholder::after {
+            transform: translateX(-50%) rotate(-35deg);
+        }
+
+        #page-footer {
+            border-top: 1px solid #bbb;
+            margin: 10px 14px 0;
+            height: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav-home">
+        <a href="../index.html">&#8592; Volver a la página principal</a>
+    </div>
+    <div id="root3"></div>
+    <script>
+        var navLinks3 = ["Αρχική", "Προκήρυξη", "Πληροφορίες", "Συμμετοχή", "Εγγραφή", "Εκδρομή"];
+        var leftTexts = [
+            "Πιο κάνεις άτομο γλιτώσει μα, αν που μέσης είχαμε παράγοντες. Ας όχι αφού νιρβάνα. Δε πιο λιγότερο μεταγλωττιστή, όταν αφήσεις διάσιμο τη πώς. Νέο οι επενδυτής συνεντεύξη. Στη βούλευε εφαρμογή ιδιαίτερα τι, ώρα καθώς πετούν οι. Από δε σπίτι πιθανότητες, φίλος σκέφτεις, προσπάθεια πω μη.",
+            "Σας πω δείξει εφαρμογή, τότε αποτελέσει ως κλπ. Ας αλγόριθμού προβληματική ναι. Τη μάθε ανακλώψεις δημιουργήσεις και, τη έξι πουλάς νόμιζες παρατρούμενη. Μιας εκτελέση στο θα. Εγώ μα δουλεύει χρησιμοποιώντας, τη μια χαρού κόψεις ηγαίου.",
+            "Τι έξι θέμα πελάτες επιτυχία. Όρο πόρτες εντολές ώς, πιάνει"
+        ];
+        var centerCaption = "Λέει ωραίο αναφορά ανά πω, νέες επενδυτής διακόψουμε εγώ ώς, ως τον δουλεύουν εργαστασίου. Δε νέου γιαυτό κακόεφους σας.";
+        function mkDiv(cls) { var d = document.createElement("div"); d.className = cls; return d; }
+        var root = document.getElementById("root3");
+        // Navbar
+        var navbar = document.createElement("div"); navbar.id = "navbar";
+        var ul = document.createElement("ul"); ul.id = "nav-links";
+        navLinks3.forEach(function (label, i) {
+            var li = document.createElement("li");
+            if (i === 0) { var a = document.createElement("a"); a.href = "../index.html"; a.textContent = label; li.appendChild(a); }
+            else { li.textContent = label; }
+            ul.appendChild(li);
+        });
+        navbar.appendChild(ul);
+        var sb = document.createElement("div"); sb.id = "search-box"; sb.innerHTML = "&#128269; search"; navbar.appendChild(sb);
+        root.appendChild(navbar);
+        // Main
+        var main = document.createElement("div"); main.id = "main-layout";
+        // Left col
+        var lc = document.createElement("div"); lc.id = "left-col";
+        var gl = document.createElement("div"); gl.className = "group-label"; gl.textContent = "Group Name"; lc.appendChild(gl);
+        lc.appendChild(mkDiv("big-image-placeholder"));
+        var ltd = document.createElement("div"); ltd.className = "left-text";
+        leftTexts.forEach(function (t) { var p = document.createElement("p"); p.textContent = t; ltd.appendChild(p); });
+        lc.appendChild(ltd); main.appendChild(lc);
+        // Center col
+        var cc = document.createElement("div"); cc.id = "center-col";
+        var tr = document.createElement("div"); tr.className = "center-top-row"; tr.appendChild(mkDiv("small-placeholder")); tr.appendChild(mkDiv("small-placeholder")); cc.appendChild(tr);
+        cc.appendChild(mkDiv("center-main-placeholder"));
+        var cap = document.createElement("div"); cap.className = "center-caption"; cap.textContent = centerCaption; cc.appendChild(cap);
+        var br = document.createElement("div"); br.className = "center-bottom-row"; br.appendChild(mkDiv("bottom-small-placeholder")); br.appendChild(mkDiv("bottom-small-placeholder")); cc.appendChild(br);
+        main.appendChild(cc);
+        // Right col
+        var rc = document.createElement("div"); rc.id = "right-col";
+        for (var i = 0; i < 5; i++) { rc.appendChild(mkDiv("right-placeholder")); }
+        main.appendChild(rc);
+        root.appendChild(main);
+        var ft = document.createElement("div"); ft.id = "page-footer"; root.appendChild(ft);
+    </script>
+</body>
+
+</html>
